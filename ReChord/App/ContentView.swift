@@ -156,9 +156,19 @@ struct ContentView: View {
         .scrollContentBackground(.hidden)
         .overlay {
             if library.favorites.isEmpty {
-                ContentUnavailableView("No favourites yet",
-                    systemImage: "heart",
-                    description: Text("Tap the heart beside a track to save it here."))
+                VStack(spacing: 12) {
+                    Image(systemName: "heart")
+                        .font(.largeTitle)
+                        .foregroundStyle(.secondary)
+                    Text("No favourites yet")
+                        .font(.headline)
+                    Text("Tap the heart beside a track to save it here.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
             }
         }
     }

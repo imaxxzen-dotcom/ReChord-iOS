@@ -9,6 +9,7 @@ workflows:
       - name: Build for iOS Simulator (unsigned)
         script: |
           xcodebuild \
+   
             -project ReChord/ReChord.xcodeproj \
             -scheme ReChord \
             -sdk iphonesimulator \
