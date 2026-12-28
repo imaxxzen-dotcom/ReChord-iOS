@@ -73,7 +73,7 @@ final class LibraryStore: ObservableObject {
     private func load() {
         guard let data = try? Data(contentsOf: metadataURL),
               let saved = try? JSONDecoder().decode(SavedLibrary.self, from: data) else { return }
-        tracks = saved.tracks.filter { FileManager.default.fileExists(atPath: fileURL($0).path) }
+        tracks = saved.tracks.filter { FileManager.default.fileExists(atPath: fileURL(for: $0).path) }
         favoriteIDs = saved.favoriteIDs
     }
 
